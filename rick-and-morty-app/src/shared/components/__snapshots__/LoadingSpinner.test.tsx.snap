@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Pruebas en <LoadingSpinner /> > debe de hacer match con el snapshot 1`] = `
+<div>
+  <div
+    class="loading-container"
+  >
+    <div
+      class="spinner"
+    />
+    <p>
+      Cargando datos...
+    </p>
+  </div>
+</div>
+`;

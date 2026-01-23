@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Pruebas en <CharacterDetail /> > debe de mostrar el mensaje de "Selecciona un personaje" cuando character es null 1`] = `
+<div>
+  <div
+    class="detail-empty"
+  >
+    <h3>
+      Selecciona un personaje
+    </h3>
+    <p>
+      Haz clic en una tarjeta para ver sus detalles aquí.
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Pruebas en <CharacterDetail /> > debe de mostrar la información completa del personaje si existe 1`] = `
+<div>
+  <div
+    class="detail-card"
+  >
+    <h2>
+      Rick Sanchez
+    </h2>
+    <img
+      alt="Rick Sanchez"
+      src="https://rickandmortyapi.com/api/character/avatar/1.jpeg"
+    />
+    <p>
+      <strong>
+        Estado:
+      </strong>
+       
+      Alive
+    </p>
+    <p>
+      <strong>
+        Especie:
+      </strong>
+       
+      Human
+    </p>
+    <p>
+      <strong>
+        Género:
+      </strong>
+       
+      Male
+    </p>
+    <p>
+      <strong>
+        Origen:
+      </strong>
+       
+      Earth (C-137)
+    </p>
+    <p>
+      <strong>
+        Ubicación:
+      </strong>
+       
+      Citadel of Ricks
+    </p>
+  </div>
+</div>
+`;

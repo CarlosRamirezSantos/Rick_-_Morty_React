@@ -1,0 +1,32 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Pruebas en <CharacterList /> > debe de hacer match con el snapshot 1`] = `
+<div>
+  <div
+    class="card-grid"
+  >
+    <div
+      class="character-card"
+    >
+      <img
+        alt="Rick Sanchez"
+        src="https://rick.jpg"
+      />
+      <p>
+        Rick Sanchez
+      </p>
+    </div>
+    <div
+      class="character-card"
+    >
+      <img
+        alt="Morty Smith"
+        src="https://morty.jpg"
+      />
+      <p>
+        Morty Smith
+      </p>
+    </div>
+  </div>
+</div>
+`;

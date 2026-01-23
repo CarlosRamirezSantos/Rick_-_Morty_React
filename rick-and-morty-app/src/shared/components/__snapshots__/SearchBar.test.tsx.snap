@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Pruebas en <SearchBar /> > debe de hacer match con el snapshot 1`] = `
+<div>
+  <div
+    class="search-bar-container"
+  >
+    <input
+      class="search-input"
+      placeholder="Buscar..."
+      type="text"
+    />
+  </div>
+</div>
+`;

@@ -1,6 +1,7 @@
 import { useCharacters } from "./rickandmorty/hooks/useCharacters";
 import { CharacterList } from "./rickandmorty/components/CharacterList";
 import { CharacterDetail } from "./rickandmorty/components/CharacterDetail";
+import { StatusFilter } from "./rickandmorty/components/StatusFilter";
 import { SearchBar } from "./shared/components/SearchBar";
 import { LoadingSpinner } from "./shared/components/LoadingSpinner";
 import { CustomHeader } from "./shared/components/CustomHeader";
@@ -29,16 +30,10 @@ export const RickAndMortyApp = () => {
                 </div>
                 
                 <div className="filter-wrapper">
-                    <select 
-                        value={ statusFilter }
-                        onChange={ (e) => handleFilterChange(e.target.value) }
-                        className="status-select"
-                    >
-                        <option value="">Todos</option>
-                        <option value="Alive">Vivos</option>
-                        <option value="Dead">Muertos</option>
-                        <option value="unknown">Desconocidos</option>
-                    </select>
+                    <StatusFilter 
+                        value={ statusFilter } 
+                        onChange={ handleFilterChange } 
+                    />
                 </div>
             </div>
 

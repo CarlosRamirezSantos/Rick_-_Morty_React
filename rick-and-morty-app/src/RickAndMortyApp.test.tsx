@@ -9,7 +9,6 @@ describe('Pruebas en <RickAndMortyApp />', () => {
         const { container } = render( <RickAndMortyApp /> );
         
         expect( container ).toMatchSnapshot();
-        
     });
 
 });
