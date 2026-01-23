@@ -19,27 +19,20 @@ export const RickAndMortyApp = () => {
     } = useCharacters();
 
     return (
-        <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="app-container">
             
-            {/* 1. Header Compartido */}
             <CustomHeader title="Rick and Morty App" />
 
-            {/* 2. Barra de Búsqueda y Filtros */}
-            <div style={{ display: 'flex', gap: '15px', marginBottom: '30px' }}>
-                <div style={{ flex: 3 }}>
+            <div className="filters-container">
+                <div className="search-wrapper">
                     <SearchBar onSearch={ handleSearch } />
                 </div>
                 
-                <div style={{ flex: 1 }}>
+                <div className="filter-wrapper">
                     <select 
                         value={ statusFilter }
                         onChange={ (e) => handleFilterChange(e.target.value) }
-                        style={{ 
-                            width: '100%', 
-                            padding: '12px', 
-                            borderRadius: '8px', 
-                            border: '1px solid #ccc' 
-                        }}
+                        className="status-select"
                     >
                         <option value="">Todos</option>
                         <option value="Alive">Vivos</option>
@@ -49,32 +42,21 @@ export const RickAndMortyApp = () => {
                 </div>
             </div>
 
-            {/* 3. Contenido Principal */}
-            <div style={{ display: 'flex', gap: '30px', alignItems: 'flex-start' }}>
+            <div className="main-content">
                 
-                {/* Lista de Personajes */}
-                <div style={{ flex: 2 }}>
+                <div className="list-column">
                     <CharacterList 
                         characters={ characters } 
                         onCharacterSelect={ onCharacterSelect }
                     />
 
-                    <div style={{ marginTop: '20px' }}>
+                    <div className="load-more-container">
                         { isLoading 
                             ? <LoadingSpinner />
                             : characters.length > 0 && (
                                 <button 
                                     onClick={ handleLoadMore }
-                                    className="btn-primary" // Asumiendo que tienes CSS global
-                                    style={{ 
-                                        width: '100%', 
-                                        padding: '10px', 
-                                        cursor: 'pointer',
-                                        backgroundColor: '#007bff',
-                                        color: 'white',
-                                        border: 'none',
-                                        borderRadius: '5px'
-                                    }}
+                                    className="btn-primary"
                                 >
                                     Cargar más personajes
                                 </button>
@@ -83,7 +65,7 @@ export const RickAndMortyApp = () => {
                     </div>
                 </div>
                 
-                <div style={{ flex: 1 }}>
+                <div className="detail-column">
                     <CharacterDetail character={ selectedCharacter } />
                 </div>
 

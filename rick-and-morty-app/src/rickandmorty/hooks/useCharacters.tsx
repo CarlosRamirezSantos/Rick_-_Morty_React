@@ -10,18 +10,14 @@ export const useCharacters = () => {
     const [query, setQuery] = useState(""); 
     const [statusFilter, setStatusFilter] = useState("");
 
-    // NUEVO REQUISITO 5: Estado para el personaje seleccionado
     const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
 
-    // REQUISITO 7: Persistencia (useRef)
-    // Guardamos cuántas veces hemos llamado a la API. 
-    // Al cambiar .current, NO se repinta el componente (Requisito cumplido).
     const requestCount = useRef(0);
 
     const loadCharacters = async () => {
         setIsLoading(true);
-        requestCount.current += 1; // Aumentamos contador silenciosamente
-        console.log("Peticiones API realizadas:", requestCount.current); // Para verificar
+        requestCount.current += 1; 
+        console.log("Peticiones API realizadas:", requestCount.current);
 
         const newCharacters = await getCharacters(page, query, statusFilter);
 
@@ -50,7 +46,6 @@ export const useCharacters = () => {
         setPage(1);
     };
 
-    // NUEVO MÉTODO: Para seleccionar personaje
     const onCharacterSelect = (character: Character) => {
         setSelectedCharacter(character);
     };
@@ -59,11 +54,11 @@ export const useCharacters = () => {
         characters,
         isLoading,
         statusFilter,
-        selectedCharacter, // Exportamos el seleccionado
-        requestCount: requestCount.current, // Exportamos el dato persistente (opcional)
+        selectedCharacter, 
+        requestCount: requestCount.current,
         handleLoadMore,
         handleSearch,
         handleFilterChange,
-        onCharacterSelect // Exportamos la función de selección
+        onCharacterSelect
     };
 };

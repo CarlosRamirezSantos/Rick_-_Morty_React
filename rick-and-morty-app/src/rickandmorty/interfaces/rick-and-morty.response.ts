@@ -30,8 +30,6 @@ export interface Location {
     url:  string;
 }
 
-// Estos son "Enums" o tipos literales. 
-// TypeScript nos avisará si intentamos usar un estado que no sea estos tres.
 export type Gender = "Female" | "Male" | "Genderless" | "unknown";
 export type Species = "Alien" | "Human";
 export type Status = "Alive" | "Dead" | "unknown";

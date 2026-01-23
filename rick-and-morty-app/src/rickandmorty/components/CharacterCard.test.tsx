@@ -11,10 +11,12 @@ describe('Pruebas en <CharacterCard />', () => {
         name: 'Rick Sanchez',
         status: 'Alive',
         species: 'Human',
-        image: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg'
+        image: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
+        gender: 'Male',
+        origin: { name: 'Earth (C-137)' },
+        location: { name: 'Earth (Replacement Dimension)' }
     };
 
-    // Usamos 'vi' (Vitest), NO 'jest'
     const onClickMock = vi.fn(); 
 
     test('debe de hacer match con el snapshot', () => {

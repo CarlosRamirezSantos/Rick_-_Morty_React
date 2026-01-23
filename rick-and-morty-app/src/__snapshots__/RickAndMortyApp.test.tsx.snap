@@ -3,39 +3,36 @@
 exports[`Pruebas en <RickAndMortyApp /> > debe de hacer match con el snapshot 1`] = `
 <div>
   <div
-    style="padding: 20px; max-width: 1200px; margin: 0px auto;"
+    class="app-container"
   >
     <header
-      style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgb(238, 238, 238);"
+      class="custom-header"
     >
-      <h1
-        style="font-size: 2.5rem; color: rgb(51, 51, 51);"
-      >
+      <h1>
         Rick and Morty App
       </h1>
     </header>
     <div
-      style="display: flex; gap: 15px; margin-bottom: 30px;"
+      class="filters-container"
     >
       <div
-        style="flex: 3 1 0%;"
+        class="search-wrapper"
       >
         <div
           class="search-bar-container"
-          style="margin: 0px 0px 20px;"
         >
           <input
+            class="search-input"
             placeholder="Buscar..."
-            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgb(204, 204, 204); font-size: 1rem;"
             type="text"
           />
         </div>
       </div>
       <div
-        style="flex: 1 1 0%;"
+        class="filter-wrapper"
       >
         <select
-          style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgb(204, 204, 204);"
+          class="status-select"
         >
           <option
             value=""
@@ -61,19 +58,19 @@ exports[`Pruebas en <RickAndMortyApp /> > debe de hacer match con el snapshot 1`
       </div>
     </div>
     <div
-      style="display: flex; gap: 30px; align-items: flex-start;"
+      class="main-content"
     >
       <div
-        style="flex: 2 1 0%;"
+        class="list-column"
       >
         <div
-          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;"
+          class="card-grid"
         />
         <div
-          style="margin-top: 20px;"
+          class="load-more-container"
         >
           <div
-            style="text-align: center; padding: 20px; color: rgb(0, 123, 255);"
+            class="loading-container"
           >
             <div
               class="spinner"
@@ -81,31 +78,14 @@ exports[`Pruebas en <RickAndMortyApp /> > debe de hacer match con el snapshot 1`
             <p>
               Cargando datos...
             </p>
-            <style>
-              
-                .spinner {
-                    border: 4px solid #f3f3f3;
-                    border-top: 4px solid #3498db;
-                    border-radius: 50%;
-                    width: 30px;
-                    height: 30px;
-                    animation: spin 1s linear infinite;
-                    margin: 0 auto 10px;
-                }
-                @keyframes spin {
-                    0% { transform: rotate(0deg); }
-                    100% { transform: rotate(360deg); }
-                }
-            
-            </style>
           </div>
         </div>
       </div>
       <div
-        style="flex: 1 1 0%;"
+        class="detail-column"
       >
         <div
-          style="padding: 20px; border: 2px dashed rgb(204, 204, 204); border-radius: 10px; text-align: center; color: rgb(119, 119, 119); height: fit-content;"
+          class="detail-empty"
         >
           <h3>
             Selecciona un personaje

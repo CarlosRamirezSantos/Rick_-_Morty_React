@@ -3,17 +3,13 @@
 exports[`Pruebas en <CharacterCard /> > debe de hacer match con el snapshot 1`] = `
 <div>
   <div
-    class="card"
-    style="cursor: pointer; border: 1px solid rgb(204, 204, 204); border-radius: 10px; overflow: hidden; margin-bottom: 10px; transition: transform 0.2s;"
+    class="character-card"
   >
     <img
       alt="Rick Sanchez"
       src="https://rickandmortyapi.com/api/character/avatar/1.jpeg"
-      style="width: 100%;"
     />
-    <p
-      style="padding: 5px; text-align: center;"
-    >
+    <p>
       Rick Sanchez
     </p>
   </div>
