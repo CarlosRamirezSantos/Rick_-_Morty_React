@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Pruebas en <ErrorMessage /> > debe de hacer match con el snapshot 1`] = `
+<div>
+  <div
+    class="error-message"
+  >
+    ⚠️ 
+    Ha ocurrido un error inesperado.
+  </div>
+</div>
+`;

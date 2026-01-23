@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Pruebas en <LoadMoreButton /> > debe de hacer match con el snapshot 1`] = `
+<div>
+  <button
+    class="btn-primary"
+  >
+    Cargar más personajes
+  </button>
+</div>
+`;

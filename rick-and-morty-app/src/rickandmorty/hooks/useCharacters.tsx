@@ -1,49 +1,61 @@
-import { useEffect, useRef, useState } from "react";
-import { getCharacters } from "../actions/get-characters.action";
+import { useEffect, useState, useRef } from "react";
+import { getCharacters } from "../actions/get-characters.action"; 
 import type { Character } from "../interfaces/character.interface";
 
 export const useCharacters = () => {
 
     const [characters, setCharacters] = useState<Character[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [page, setPage] = useState(1);
-    const [query, setQuery] = useState(""); 
-    const [statusFilter, setStatusFilter] = useState("");
-
+    const [hasError, setHasError] = useState(false); 
+    const [statusFilter, setStatusFilter] = useState('');
+    const [searchTerm, setSearchTerm] = useState('');
     const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
-
+    const [page, setPage] = useState(1);
     const requestCount = useRef(0);
 
-    const loadCharacters = async () => {
-        setIsLoading(true);
-        requestCount.current += 1; 
-        console.log("Peticiones API realizadas:", requestCount.current);
-
-        const newCharacters = await getCharacters(page, query, statusFilter);
-
-        if (page === 1) {
-            setCharacters(newCharacters);
-        } else {
-            setCharacters(prev => [...prev, ...newCharacters]);
-        }
-        
-        setIsLoading(false);
-    };
-
     useEffect(() => {
-        loadCharacters();
-    }, [page, query, statusFilter]);
+        
+        const loadCharacters = async () => {
+            setIsLoading(true);
+            setHasError(false);
 
-    const handleLoadMore = () => setPage(prev => prev + 1);
-    
+            try {
+
+                requestCount.current += 1;
+                console.log(`Petición API número: ${requestCount.current}`);
+
+                const newCharacters = await getCharacters(page, statusFilter, searchTerm);
+                
+                if (page === 1) {
+                    setCharacters(newCharacters);
+                } else {
+                    setCharacters(prev => [...prev, ...newCharacters]);
+                }
+            } catch (error) {
+
+                setHasError(true);
+                console.error("Error cargando personajes:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        loadCharacters();
+
+    }, [page, statusFilter, searchTerm]);
+
     const handleSearch = (value: string) => {
-        setQuery(value);
+        setSearchTerm(value);
         setPage(1);
     };
 
     const handleFilterChange = (value: string) => {
         setStatusFilter(value);
         setPage(1);
+    };
+
+    const handleLoadMore = () => {
+        setPage(prev => prev + 1);
     };
 
     const onCharacterSelect = (character: Character) => {
@@ -53,12 +65,12 @@ export const useCharacters = () => {
     return {
         characters,
         isLoading,
+        hasError, 
         statusFilter,
-        selectedCharacter, 
-        requestCount: requestCount.current,
-        handleLoadMore,
+        selectedCharacter,
         handleSearch,
         handleFilterChange,
+        handleLoadMore,
         onCharacterSelect
     };
 };
