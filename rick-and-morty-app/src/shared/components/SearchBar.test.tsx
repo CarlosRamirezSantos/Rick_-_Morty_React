@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SearchBar } from './SearchBar';
-import { vi } from 'vitest';
-import { describe, test, expect, beforeEach} from 'vitest'; 
+import { describe, test, expect, beforeEach, vi} from 'vitest'; 
 
 describe('Pruebas en <SearchBar />', () => {
 

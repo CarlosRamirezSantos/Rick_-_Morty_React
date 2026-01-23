@@ -17,7 +17,7 @@ describe('Pruebas en <StatusFilter />', () => {
         render( <StatusFilter value="" onChange={onChangeMock} /> );
         
         const select = screen.getByRole('combobox');
-      
+    
         fireEvent.change( select, { target: { value: 'Dead' } } );
 
         expect( onChangeMock ).toHaveBeenCalledWith('Dead');
